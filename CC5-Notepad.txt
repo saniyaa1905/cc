@@ -1,0 +1,130 @@
+
+CC 5 – Design and Develop Custom Application using Salesforce Cloud
+
+Aim:
+To create a custom application in Salesforce Cloud using custom objects and fields.
+
+Step 1 – Login to Salesforce
+Open browser and go to:
+https://developer.salesforce.com
+Login using Salesforce account.
+
+Step 2 – Open Setup
+Click:
+⚙️ Gear Icon → Setup
+
+Step 3 – Open Object Manager
+Click:
+Object Manager
+
+Step 4 – Create Custom Object
+Click:
+Create → Custom Object
+
+Enter details:
+Label: Student Record
+Plural Label: Students_Records
+Object Name: Student_Record
+Record Name: Student Name
+Data Type: Text
+
+Tick:
+Launch New Custom Tab Wizard
+
+Click Save.
+
+Step 5 – Create Tab
+Select any tab style.
+Click:
+Next → Next → Save
+
+Step 6 – Open Fields & Relationships
+Go to:
+Object Manager → Student Record
+Click:
+Fields & Relationships
+
+Step 7 – Create Roll Number Field
+Click:
+New
+Select:
+Number
+Click Next.
+
+Enter:
+Field Label: Roll no.
+Length: 5
+Decimal Places: 0
+
+Click:
+Next → Next → Save
+
+Step 8 – Create Age Field
+Again click:
+New
+Select:
+Number
+
+Enter:
+Field Label: Age
+Length: 3
+Decimal Places: 0
+
+Save it.
+
+Step 9 – Open Application
+Click:
+App Launcher (9 dots)
+
+Search:
+Student Record
+
+Open it.
+
+Step 10 – Add First Student Record
+Click:
+New
+
+Enter details:
+Student Name: Alexa
+Roll no.: 23
+Age: 20
+
+Click Save.
+
+Step 11 – Add Another Student Record
+Again click:
+New
+
+Enter:
+Student Name: Rahul
+Roll no.: 24
+Age: 21
+
+Click Save.
+
+Step 12 – View All Records
+Open:
+Student Record App
+
+All student records will be displayed together in list format.
+
+Final Output:
+The application shows:
+- Student Name
+- Roll no.
+- Age
+- Multiple student records
+
+Practical completed successfully.
+
+Viva Questions
+
+1. What is Salesforce?
+Salesforce is a cloud-based CRM platform used for developing business applications.
+
+2. What is a Custom Object?
+A custom object is a user-created table used to store custom data in Salesforce.
+
+3. What did you perform?
+I created a custom Salesforce application called Student Record, created fields, and inserted multiple student records.

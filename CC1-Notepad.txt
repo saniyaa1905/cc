@@ -1,0 +1,326 @@
+# CC Practical 1 – AWS EC2 + MobaXterm
+
+## Aim
+
+To create an EC2 instance using user authentication and connect it remotely using MobaXterm through SSH.
+
+---
+
+# Procedure with Explanation
+
+## Step 1 – Login to AWS Console
+
+Open AWS Console and login with AWS account.
+
+Purpose:
+AWS Console is used to access all cloud services.
+
+---
+
+## Step 2 – Open EC2 Service
+
+In AWS search bar type:
+EC2
+
+Open EC2 Dashboard.
+
+Purpose:
+EC2 service is used to create virtual servers in cloud.
+
+---
+
+## Step 3 – Launch Instance
+
+Click:
+Launch Instance
+
+Purpose:
+Starts creation of new virtual machine.
+
+---
+
+## Step 4 – Enter Instance Details
+
+### Instance Name
+
+Example:
+CC-Practical-1
+
+Purpose:
+Used to identify instance.
+
+---
+
+## Step 5 – Select AMI
+
+Select:
+Amazon Linux 2023 AMI
+
+OR Ubuntu AMI
+
+Purpose:
+AMI (Amazon Machine Image) provides operating system for EC2 instance.
+
+Important:
+
+* Ubuntu username = ubuntu
+* Amazon Linux username = ec2-user
+
+---
+
+## Step 6 – Select Instance Type
+
+Choose:
+t2.micro
+
+Purpose:
+Free-tier eligible lightweight virtual machine.
+
+---
+
+## Step 7 – Create Key Pair
+
+Click:
+Create new key pair
+
+Enter:
+
+* Key Pair Name = cckey
+* Key Pair Type = RSA
+* File Format = .pem
+
+Click:
+Create Key Pair
+
+PEM file gets downloaded automatically.
+
+Purpose:
+PEM file is private SSH key used for secure authentication.
+
+---
+
+## Step 8 – Configure Network Settings
+
+### Auto Assign Public IP
+
+Keep:
+Enable
+
+Purpose:
+Allows internet connection to EC2 instance.
+
+---
+
+### Security Group
+
+Select:
+Create Security Group
+
+Enable:
+✔ Allow SSH traffic from Anywhere
+
+Port:
+22
+
+Purpose:
+Allows remote SSH login through port 22.
+
+Security Group acts as virtual firewall.
+
+---
+
+## Step 9 – Configure Storage
+
+Keep default:
+8 GiB gp3
+
+Do NOT select:
+S3 Files / EFS / FSx
+
+Purpose:
+Default storage is enough for practical.
+
+---
+
+## Step 10 – Launch Instance
+
+Click:
+Launch Instance
+
+Purpose:
+AWS creates and starts virtual machine.
+
+---
+
+## Step 11 – Copy Public IPv4 Address
+
+Go to:
+Instances → Select Instance
+
+Copy:
+Public IPv4 Address
+
+Example:
+13.xx.xx.xx
+
+Purpose:
+Used to connect remotely through internet.
+
+---
+
+# MobaXterm Connection
+
+## Step 12 – Open MobaXterm
+
+Open MobaXterm software.
+
+Click:
+Session → SSH
+
+---
+
+## Step 13 – Enter SSH Details
+
+### Remote Host
+
+Enter:
+Public IPv4 Address
+
+### Specify Username
+
+Enter:
+ec2-user
+
+(For Ubuntu use ubuntu)
+
+### Port
+
+22
+
+### Advanced SSH Settings
+
+Browse and select downloaded PEM file.
+
+Click:
+OK
+
+Purpose:
+Establishes secure SSH connection with EC2 instance.
+
+---
+
+# Commands Executed
+
+## pwd
+
+Shows current directory.
+
+Example Output:
+/home/ec2-user
+
+---
+
+## ls
+
+Displays files and folders.
+
+---
+
+## date
+
+Displays server date and time.
+
+---
+
+## whoami
+
+Displays current logged-in user.
+
+Example Output:
+ec2-user
+
+---
+
+# Extra Commands for Viva
+
+## clear
+
+Clears terminal screen.
+
+## mkdir test
+
+Creates folder named test.
+
+## cd test
+
+Moves inside folder.
+
+## touch file1.txt
+
+Creates empty file.
+
+## cat file1.txt
+
+Displays file content.
+
+## exit
+
+Closes SSH session.
+
+---
+
+# Important Viva Questions
+
+## What is EC2?
+
+Elastic Compute Cloud used to create virtual machines.
+
+---
+
+## What is SSH?
+
+Secure Shell protocol used for secure remote login.
+
+---
+
+## Why use Port 22?
+
+Default port for SSH communication.
+
+---
+
+## What is PEM file?
+
+Private SSH key file used for authentication.
+
+---
+
+## What is Security Group?
+
+Virtual firewall controlling traffic to EC2 instance.
+
+---
+
+## Difference between Public IP and Private IP?
+
+Public IP:
+Internet accessible
+
+Private IP:
+Internal AWS network only
+
+---
+
+## Difference between Ubuntu and Amazon Linux?
+
+Ubuntu:
+Username = ubuntu
+
+Amazon Linux:
+Username = ec2-user
+
+---
+
+# Result
+
+EC2 instance was successfully created and connected remotely using MobaXterm through SSH authentication.

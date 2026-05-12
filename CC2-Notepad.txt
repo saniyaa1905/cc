@@ -1,0 +1,384 @@
+# CC Practical 2 – AWS EC2 + PuTTYGen + PuTTY
+
+## Aim
+
+To create an EC2 instance using user authentication and connect it remotely using PuTTY and PuTTYGen through SSH.
+
+---
+
+# Theory
+
+## EC2
+
+Elastic Compute Cloud – virtual server provided by AWS.
+
+## SSH
+
+Secure Shell protocol used for secure remote login.
+
+## PuTTY
+
+SSH client software used to connect Linux servers remotely.
+
+## PuTTYGen
+
+Tool used to convert PEM key into PPK format for PuTTY.
+
+## PEM File
+
+Private SSH key file downloaded from AWS.
+
+## PPK File
+
+PuTTY Private Key used by PuTTY software.
+
+---
+
+# Procedure with Explanation
+
+## Step 1 – Login to AWS Console
+
+Open AWS Console and login.
+
+Purpose:
+Used to access AWS cloud services.
+
+---
+
+## Step 2 – Open EC2 Dashboard
+
+Search:
+EC2
+
+Open EC2 Dashboard.
+
+Purpose:
+EC2 service is used to create virtual machines.
+
+---
+
+## Step 3 – Launch Instance
+
+Click:
+Launch Instance
+
+Purpose:
+Starts creation of EC2 virtual server.
+
+---
+
+## Step 4 – Configure Instance
+
+### Instance Name
+
+Example:
+CC-Practical-2
+
+Purpose:
+Used to identify EC2 instance.
+
+---
+
+## Step 5 – Select AMI
+
+Choose:
+Amazon Linux 2023
+
+Purpose:
+Provides operating system for instance.
+
+Important:
+Default username for Amazon Linux:
+ec2-user
+
+(For Ubuntu use ubuntu)
+
+---
+
+## Step 6 – Select Instance Type
+
+Choose:
+t2.micro
+
+Purpose:
+Free-tier eligible lightweight virtual machine.
+
+---
+
+## Step 7 – Create Key Pair
+
+Click:
+Create New Key Pair
+
+Enter:
+
+* Key Pair Name = cckey2
+* Key Pair Type = RSA
+* Private Key File Format = .pem
+
+Click:
+Create Key Pair
+
+PEM file gets downloaded automatically.
+
+Purpose:
+PEM file is private SSH key used for authentication.
+
+Important:
+Even though AWS shows direct PPK option, select PEM because practical requires PuTTYGen conversion.
+
+---
+
+## Step 8 – Configure Network Settings
+
+### Auto Assign Public IP
+
+Keep:
+Enable
+
+Purpose:
+Allows internet access to EC2 instance.
+
+---
+
+### Security Group
+
+Select:
+Create Security Group
+
+Enable:
+✔ Allow SSH Traffic from Anywhere
+
+Port:
+22
+
+Purpose:
+Allows SSH remote connection through port 22.
+
+Security Group acts as virtual firewall.
+
+---
+
+## Step 9 – Configure Storage
+
+Keep default:
+8 GiB gp3
+
+Do NOT select:
+S3 Files / EFS / FSx
+
+Purpose:
+Default storage is enough for practical.
+
+---
+
+## Step 10 – Launch Instance
+
+Click:
+Launch Instance
+
+Purpose:
+AWS creates and starts virtual machine.
+
+---
+
+## Step 11 – Copy Public IPv4 Address
+
+Go to:
+Instances → Select Instance
+
+Copy:
+Public IPv4 Address
+
+Example:
+13.xx.xx.xx
+
+Purpose:
+Used for remote SSH connection.
+
+---
+
+# PuTTYGen Configuration
+
+## Step 12 – Open PuTTYGen
+
+Open PuTTYGen software.
+
+Purpose:
+Used to convert PEM file into PPK format.
+
+---
+
+## Step 13 – Load PEM File
+
+Click:
+Load
+
+Change file type:
+All Files (*.*)
+
+Select downloaded PEM file.
+
+Purpose:
+Imports PEM file into PuTTYGen.
+
+---
+
+## Step 14 – Save PPK File
+
+Click:
+Save Private Key
+
+Save as:
+cckey2.ppk
+
+Purpose:
+Creates PPK file supported by PuTTY.
+
+---
+
+# PuTTY Connection
+
+## Step 15 – Open PuTTY
+
+Open PuTTY software.
+
+---
+
+## Step 16 – Enter Host Name
+
+In Host Name enter:
+ec2-user@PublicIP
+
+Example:
+[ec2-user@13.xx.xx.xx](mailto:ec2-user@13.xx.xx.xx)
+
+Purpose:
+Specifies remote Linux server address.
+
+---
+
+## Step 17 – Attach PPK File
+
+Go to:
+Connection → SSH → Auth → Credentials
+
+Browse and select:
+cckey2.ppk
+
+Purpose:
+Provides authentication key for SSH login.
+
+---
+
+## Step 18 – Open Connection
+
+Click:
+Open
+
+Purpose:
+Establishes SSH connection with EC2 instance.
+
+---
+
+# Commands Executed
+
+## pwd
+
+Displays current directory.
+
+## ls
+
+Displays files and folders.
+
+## date
+
+Displays server date and time.
+
+## whoami
+
+Displays logged-in username.
+
+---
+
+# Extra Commands for Viva
+
+## clear
+
+Clears terminal screen.
+
+## mkdir test
+
+Creates folder.
+
+## cd test
+
+Changes directory.
+
+## touch file.txt
+
+Creates empty file.
+
+## cat file.txt
+
+Displays file content.
+
+## uname -a
+
+Displays Linux system information.
+
+## top
+
+Displays running processes.
+
+## exit
+
+Closes SSH session.
+
+---
+
+# Important Viva Questions
+
+## What is PuTTY?
+
+SSH client software used for remote server access.
+
+---
+
+## What is PuTTYGen?
+
+Tool used to generate or convert SSH keys.
+
+---
+
+## Why convert PEM to PPK?
+
+Because PuTTY supports only PPK format.
+
+---
+
+## Difference between PEM and PPK
+
+PEM:
+Used in OpenSSH/Linux systems
+
+PPK:
+Used in PuTTY
+
+---
+
+## Why use Port 22?
+
+Default SSH communication port.
+
+---
+
+## What is Security Group?
+
+Virtual firewall controlling traffic to EC2 instance.
+
+---
+
+# Result
+
+EC2 instance was successfully connected remotely using PuTTY and PuTTYGen through SSH authentication.

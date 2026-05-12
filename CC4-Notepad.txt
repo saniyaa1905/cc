@@ -1,0 +1,93 @@
+
+CC Practical 4 – Salesforce Apex Factorial
+
+Aim
+
+To create and execute an Apex program in Salesforce for factorial calculation.
+
+Theory
+
+Salesforce
+Salesforce is a cloud-based CRM platform used for application development and business management.
+
+Apex
+Apex is a programming language provided by Salesforce similar to Java.
+
+It is used for:
+- calculations
+- automation
+- business logic
+- database operations
+
+Developer Console
+Developer Console is an IDE in Salesforce used to write and execute Apex programs.
+
+Execute Anonymous Window
+Used to run Apex code directly without creating a class.
+
+Factorial
+Factorial of a number is multiplication of numbers from 1 to that number.
+
+Example:
+5! = 5 × 4 × 3 × 2 × 1 = 120
+
+Procedure / Steps
+
+Step 1 – Login to Salesforce
+Open Salesforce and login.
+
+Purpose:
+Used to access Salesforce platform.
+
+Step 2 – Open Developer Console
+Click:
+Gear Icon → Developer Console
+
+Purpose:
+Used to write and execute Apex code.
+
+Step 3 – Open Execute Anonymous Window
+Click:
+Debug → Open Execute Anonymous Window
+
+Purpose:
+Used to run Apex code directly.
+
+Step 4 – Write Apex Code
+
+Integer num = 5;
+Integer fact = 1;
+
+for(Integer i = 1; i <= num; i++) {
+
+    fact = fact * i;
+}
+
+System.debug('Factorial of ' + num + ' is ' + fact);
+
+Purpose:
+Calculates factorial using loop.
+
+Step 5 – Execute Code
+Tick:
+Open Log
+
+Click:
+Execute
+
+Purpose:
+Runs Apex program.
+
+Step 6 – View Output
+Select:
+Debug Only
+
+Output:
+Factorial of 5 is 120
+
+Purpose:
+Displays factorial result in debug log.
+
+Result
+
+Successfully implemented factorial calculation using Apex Programming Language in Salesforce.

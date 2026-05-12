@@ -1,0 +1,87 @@
+
+CC Practical 6 – Fibonacci Series using Apex
+
+Aim
+
+To create and execute an Apex program in Salesforce for Fibonacci series generation.
+
+Theory
+
+Salesforce
+Salesforce is a cloud-based CRM platform used for application development and management.
+
+Apex
+Apex is a programming language provided by Salesforce similar to Java.
+
+It is used for:
+- calculations
+- automation
+- business logic
+
+Fibonacci Series
+Fibonacci series is a sequence where the next number is the sum of previous two numbers.
+
+Example:
+0 1 1 2 3 5 8 13
+
+Procedure / Steps
+
+Step 1 – Login to Salesforce
+Open Salesforce and login.
+
+Step 2 – Open Developer Console
+Click:
+Gear Icon → Developer Console
+
+Step 3 – Open Execute Anonymous Window
+Click:
+Debug → Open Execute Anonymous Window
+
+Step 4 – Write Apex Code
+
+Integer n = 10;
+
+Integer a = 0;
+Integer b = 1;
+Integer c;
+
+System.debug(a);
+System.debug(b);
+
+for(Integer i = 2; i < n; i++) {
+
+    c = a + b;
+
+    System.debug(c);
+
+    a = b;
+
+    b = c;
+}
+
+Step 5 – Execute Code
+Tick:
+Open Log
+
+Click:
+Execute
+
+Step 6 – View Output
+Select:
+Debug Only
+
+Output:
+0
+1
+1
+2
+3
+5
+8
+13
+21
+34
+
+Result
+
+Successfully implemented Fibonacci series using Apex Programming Language in Salesforce.

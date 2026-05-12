@@ -1,0 +1,97 @@
+GOOGLE APP ENGINE DEPLOYMENT – COMMON STEPS
+
+Step 1 – Open Google Cloud SDK Shell
+
+Open:
+Google Cloud SDK Shell
+
+--------------------------------------------------
+
+Step 2 – Open Project Folder
+
+Type:
+
+cd 
+
+Give one space after cd
+
+Now drag your project folder into terminal window.
+
+Example:
+
+cd C:\Users\Username\Desktop\gae-app
+
+Press Enter.
+
+--------------------------------------------------
+
+Step 3 – Check Project Files
+
+Type:
+
+dir
+
+You should see:
+- main.py
+- app.yaml
+- requirements.txt
+
+--------------------------------------------------
+
+Step 4 – Deploy Application
+
+Run:
+
+gcloud app deploy
+
+--------------------------------------------------
+
+Step 5 – Confirm Deployment
+
+If it asks:
+
+Do you want to continue (Y/N)?
+
+Type:
+
+Y
+
+Press Enter.
+
+--------------------------------------------------
+
+Step 6 – Wait for Deployment
+
+Deployment may take 2–5 minutes.
+
+--------------------------------------------------
+
+Step 7 – Open Website
+
+Run:
+
+gcloud app browse
+
+Your deployed website opens in browser.
+
+--------------------------------------------------
+
+COMMON COMMANDS
+
+Open folder:
+cd foldername
+
+Check files:
+dir
+
+Deploy app:
+gcloud app deploy
+
+Open deployed app:
+gcloud app browse
+
+--------------------------------------------------
+
+VIVA LINE
+
+“I deployed a Flask application on Google App Engine using Google Cloud SDK Shell and gcloud commands.”

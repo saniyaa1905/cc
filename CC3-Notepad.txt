@@ -1,0 +1,168 @@
+CC Practical 3 – Google App Engine (GAE)
+Aim
+To install, configure, and deploy a web application using Google App Engine on Google Cloud Platform.
+Theory
+Google App Engine (GAE) is a Platform as a Service (PaaS) provided by Google Cloud Platform for developing and hosting web applications.
+
+PaaS provides a complete development and deployment environment without managing hardware manually.
+
+Cloud Shell is a browser-based Linux terminal provided by Google Cloud.
+
+Flask is a lightweight Python web framework used to create web applications.
+
+app.yaml is the configuration file used by Google App Engine.
+
+requirements.txt contains required Python libraries for deployment.
+Procedure with Explanation
+
+
+
+
+
+--------------------------------------------------------------------------------------
+
+Step 1 – Open Google Cloud Console
+Open Google Cloud Console and login using Gmail account.
+Purpose: Used to access Google Cloud services.
+
+
+Step 2 – Create New Project
+Select Project → New Project.
+Enter project name (Example: CC PRAC 3) and click Create.
+Purpose: Creates separate cloud workspace for deployment.
+
+
+Step 3 – Open App Engine
+Search App Engine and open App Engine dashboard.
+Purpose: Used to deploy and manage web applications.
+
+
+Step 4 – Create App Engine Application
+Click Create Application and select region.
+Purpose: Initializes App Engine service.
+
+
+Step 5 – Open Cloud Shell
+Click the Cloud Shell terminal icon (>_).
+Purpose: Opens browser-based Linux terminal.
+
+
+Step 6 – Create Project Folder
+Commands:
+cd ~
+mkdir ccprac3
+cd ccprac3
+
+Purpose: Creates directory for application files.
+
+
+
+Step 7 – Create app.py File
+Command:
+nano app.py
+
+
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Hello World from App Engine!"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8080)
+
+
+Paste Flask code and save using Ctrl+O → Enter → Ctrl+X.
+Purpose: Creates Flask web application.
+
+
+
+
+Step 8 – Create app.yaml File
+Command:
+nano app.yaml
+
+Paste:
+runtime: python312
+entrypoint: gunicorn -b :$PORT app:app
+
+Save the file.
+Purpose: Configures App Engine runtime.
+
+
+
+
+
+Step 9 – Create requirements.txt File
+Command:
+nano requirements.txt
+
+Paste:
+Flask
+gunicorn
+
+Save the file.
+Purpose: Specifies required Python libraries.
+
+
+
+
+
+Step 10 – Verify Files
+Command:
+ls
+
+Expected Output:
+app.py  app.yaml  requirements.txt
+
+Purpose: Verifies required files are created.
+
+
+
+
+
+
+Step 11 – Deploy Application
+Command:
+gcloud app deploy
+
+Type Y when asked.
+Purpose: Deploys application to Google App Engine.
+
+
+
+
+Step 12 – Open Application
+Command:
+gcloud app browse
+
+Browser opens and displays:
+Hello World from App Engine!
+
+Purpose: Opens deployed application.
+
+
+
+---------------------------------------------------------------------------------------
+
+
+
+
+
+Important Viva Questions
+What is Google App Engine?
+Google App Engine is a PaaS service used to deploy web applications on Google Cloud Platform.
+What is Flask?
+Flask is a lightweight Python web framework.
+What is app.yaml?
+Configuration file used by Google App Engine.
+What is Cloud Shell?
+Browser-based Linux terminal provided by Google Cloud.
+What is requirements.txt?
+File containing required Python libraries.
+What is PaaS?
+Platform as a Service provides environment for application deployment without hardware management.
+Result
+Google App Engine was successfully installed, configured, and a Flask web application was deployed on Google Cloud Platform.
